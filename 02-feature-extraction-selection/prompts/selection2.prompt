@@ -1,0 +1,24 @@
+Write a Python3 program named selection2.py using ONLY numpy and the Python standard library.
+
+Arguments:
+    python3 selection2.py datafile labelsfile outputfile
+
+For each feature j compute:
+
+1. global_mean_j = mean of feature j
+
+For each class g:
+    class_mean_j = mean of feature j inside class g
+    s_gj = sum over samples in class g of (x_ij - class_mean_j)^2
+    n_g = size of class g
+
+Compute:
+    b_j = sum over classes g of n_g * (class_mean_j - global_mean_j)^2
+    w_j = sum over classes g of s_gj
+    fisher_score_j = b_j / w_j   (if w_j == 0, assign a large value)
+
+Steps:
+1. Load X and y.
+2. Compute fisher_score_j for all features.
+3. Select the two best features.
+4. Save those columns as an n by 2 CSV.

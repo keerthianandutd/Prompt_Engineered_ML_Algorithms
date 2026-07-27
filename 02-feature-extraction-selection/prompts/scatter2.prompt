@@ -1,0 +1,16 @@
+Write a Python3 program named scatter2.py using ONLY numpy and the Python standard library.
+
+Arguments:
+    python3 scatter2.py datafile labelsfile outputfile
+
+Labels are ignored.
+
+Steps:
+1. Load X.
+2. Compute global mean.
+3. Compute mixture scatter matrix M = sum (X[i] - mean_global).T * (X[i] - mean_global)
+4. Eigen-decompose M.
+5. Select the TWO eigenvectors with the LARGEST eigenvalues.
+6. Make W (m by 2) with those eigenvectors.
+7. Compute Z = X dot W.
+8. Save Z as n by 2 CSV, no header, no prints.

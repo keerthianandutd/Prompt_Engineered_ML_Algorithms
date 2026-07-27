@@ -1,0 +1,21 @@
+Write a Python program named ncut.py that computes the Normalized Cut (NCut) value of a clustering using the formulas given in the lecture notes:
+
+For each cluster A_t:
+   cut(A_t, A_t_complement) = sum_{i belongs to A_t} sum_{j doesn't belong to A_t} W[i,j] 
+   assoc(A_t, V) = sum_{i belongs to A_t} d_i 
+where d_i = sum_j W[i,j]. 
+
+Then:
+   NCut = sum_t cut(A_t, A_t_complement) / assoc(A_t, V) 
+
+Program requirements:
+1. Use ONLY NumPy.
+2. Read command-line arguments:
+      python3 ncut.py W.csv labels.csv
+3. W.csv is an n×n symmetric weight matrix from graph.py.
+4. labels.csv contains n integers 0...k-1.
+5. Compute NCut exactly using the definitions above.
+6. Print ONLY the NCut value.
+7. Do NOT use sklearn or any external libraries.
+
+Generate the complete Python code.

@@ -1,0 +1,20 @@
+Write a Python3 program named scatter5.py using only numpy and the Python standard library. No sklearn or other external libraries are allowed.
+
+The program must run exactly as:
+    python3 scatter5.py data_file labels_file output_file
+
+Requirements:
+
+1. Load the data matrix X from data_file (CSV). Shape is n x m.
+2. Load the labels y from labels_file (CSV). Shape is n.
+3. Compute the overall mean vector of X.
+4. For each class label j:
+       Compute class mean mu_j.
+       Compute class size n_j.
+       Compute contribution B_j = n_j * (mu_j - overall_mean) * (mu_j - overall_mean)^T.
+5. Compute the between-class scatter matrix B = sum of all B_j.
+6. Perform eigen decomposition of B using numpy.linalg.eigh.
+7. To minimize between-class scatter, select the TWO eigenvectors corresponding to the SMALLEST eigenvalues.
+8. Project X onto these two eigenvectors to obtain an n x 2 matrix.
+9. Save the n x 2 projected data matrix to output_file as a CSV file.
+10. The solution must be fully self-contained in a single .py file and directly runnable from the command line.

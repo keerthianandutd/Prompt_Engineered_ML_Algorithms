@@ -1,0 +1,25 @@
+Write a Python program named spectral.py that implements the NJW version of spectral clustering exactly as taught in class:
+
+Steps:
+1. Input W (the similarity matrix).
+2. Compute degree matrix D where d_i = sum_j W[i,j].
+3. Compute normalized Laplacian:
+      L = D^{-1/2} (D – W) D^{-1/2}
+4. Compute the k eigenvectors corresponding to the k smallest eigenvalues of L.
+5. Form matrix U (n×k) using these eigenvectors.
+6. Normalize each row of U to unit length (NJW).
+7. Run k-means++ on these n points in R^k.
+8. Output clustering labels (0...k−1).
+
+Program requirements:
+1. Use ONLY NumPy (no sklearn, no scipy).
+2. Use your own k-means++ implementation inside this program (same as the class notes).
+3. Set random seed = 34.
+4. Read command-line arguments:
+      python3 spectral.py W.csv k output.txt
+5. W.csv is an n×n matrix.
+6. Compute and return cluster assignments.
+7. Write labels to output.txt as comma-separated integers.
+8. Do NOT rely on any external library for eigendecomposition except NumPy's linalg.eigh.
+
+Generate the complete Python code.

@@ -1,0 +1,14 @@
+Write a Python3 program named scatter8.py using ONLY numpy and the Python standard library.
+
+Arguments:
+    python3 scatter8.py datafile labelsfile outputfile
+
+Steps:
+
+1. Load X and y.
+2. Compute within-class scatter W and between-class scatter B.
+3. Form W_reg = W + epsilon * I and compute M = inv(W_reg) dot B.
+4. Eigen-decompose M.
+5. Select TWO eigenvectors with the LARGEST eigenvalues.
+6. Compute Z = X dot Wproj.
+7. Save Z to outputfile (n by 2 CSV), no header, no prints.

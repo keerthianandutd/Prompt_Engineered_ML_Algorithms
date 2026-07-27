@@ -1,0 +1,22 @@
+Write a Python program named qerror.py that computes the k-means quantization error exactly as defined in the lecture notes:
+
+E = sum_i || x_i – u_{c(i)} ||² 
+
+Here:
+- x_i are data points (rows of the input matrix)
+- c(i) are cluster labels
+- u_j is the mean of all points assigned to cluster j
+
+Program requirements:
+1. Use only NumPy.
+2. Read command-line arguments:
+   python3 qerror.py data.csv labels.csv
+3. data.csv is an n×m matrix of floats (rows = samples).
+4. labels.csv contains n integers in the range 0 ... k-1.
+5. Compute the cluster means u_j exactly using:
+      u_j = (sum of x_i with c(i)=j) / (number of such points)
+6. Compute the quantization error E exactly as defined above.
+7. Print ONLY the final error value to standard output.
+8. Do NOT use sklearn or any external libraries.
+
+Generate the full Python code.

@@ -1,0 +1,29 @@
+Write a Python3 program named scatter1.py using ONLY numpy and the Python standard library.
+Do not use pandas, scipy, scikit-learn, or any other external libraries.
+
+The program must take exactly 3 command line arguments:
+    python3 scatter1.py datafile labelsfile outputfile
+
+The labels file is NOT used for this computation.
+
+Implement mixture (total) scatter based on the class notes:
+
+1. Load the data matrix X from CSV. It has n rows and m features.
+
+2. Compute the global mean vector mean_global of X.
+
+3. Compute the mixture scatter matrix M:
+       M = sum over rows i of (X[i] - mean_global).T * (X[i] - mean_global)
+
+4. Perform eigen-decomposition of M.
+
+5. Select the TWO eigenvectors with the SMALLEST eigenvalues.
+
+6. Form a projection matrix W (m by 2) using those two eigenvectors as columns.
+
+7. Compute projected data:
+       Z = X dot W
+
+8. Save Z (n rows, 2 columns) to outputfile as CSV with no header.
+
+Do not print anything. Use numpy.real if tiny imaginary parts appear.

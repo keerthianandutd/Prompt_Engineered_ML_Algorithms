@@ -1,0 +1,28 @@
+Write a Python program named scatter4.py using only numpy and the Python standard library.
+
+The program must take 3 arguments:
+    python3 scatter4.py datafile labelsfile outputfile
+
+Steps to implement:
+
+1. Load X from datafile (n by m).
+2. Load y from labelsfile (n labels).
+
+3. Compute the within-class scatter matrix W:
+   - For each class in y:
+        * get all rows of X for that class
+        * compute class mean
+        * compute class scatter = sum of (row - class_mean).T * (row - class_mean)
+   - Add all class scatter matrices together to get W.
+
+4. Do eigen-decomposition of W.
+
+5. Select the two eigenvectors with the largest eigenvalues.
+
+6. Form a projection matrix using those two eigenvectors.
+
+7. Compute Z = X dot projection_matrix (result is n by 2).
+
+8. Save Z to outputfile as CSV (no header, no print statements).
+
+If small imaginary values appear, convert using numpy.real.

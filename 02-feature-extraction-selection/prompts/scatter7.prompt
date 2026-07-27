@@ -1,0 +1,27 @@
+Write a Python3 program named scatter7.py that performs supervised feature extraction by minimizing the ratio of between-class scatter to within-class scatter. The program must run exactly as:
+
+    python3 scatter7.py datafile labelsfile outputfile
+
+Requirements:
+1. Load the data matrix X (n×m) from datafile using NumPy. Data items are rows.
+2. Load the labels y (n) from labelsfile using NumPy. Labels are numeric.
+3. Compute:
+   - The within-class scatter matrix W.
+   - The between-class scatter matrix B.
+4. Solve the generalized eigenvalue problem for (B, W) and choose the eigenvectors associated with the two SMALLEST real eigenvalues. These must be real-valued vectors.
+5. Form a projection matrix using these two eigenvectors.
+6. Project X onto these 2 components to obtain an n×2 matrix.
+7. Save this n×2 matrix to outputfile as a comma-separated file with no extra text.
+
+Constraints:
+- Use only NumPy and the Python standard library.
+- No sklearn, scipy, or external libraries.
+- All computations must use real-valued results. If eigenvalues or eigenvectors are complex, convert to real by taking np.real().
+- The code must be in a single file and must not depend on other files.
+- The program must read sys.argv exactly as specified.
+
+Implement the definitions of W and B exactly as described in statistical pattern recognition:
+    W = sum over classes of sum_{x in class} (x - class_mean)(x - class_mean)^T
+    B = sum over classes of n_class (class_mean - global_mean)(class_mean - global_mean)^T
+
+Output only the final projected data matrix.

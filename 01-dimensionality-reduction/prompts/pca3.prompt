@@ -1,0 +1,22 @@
+Write Python 3 code that performs Principal Component Analysis (PCA) with normalization and mean subtraction. 
+The program should read its input from a CSV file and write the 2D projection to another CSV file with no headers.
+
+The program should:
+– Use only the numpy and standard Python libraries (no sklearn, pandas, or other external libraries).
+– Accept two command-line arguments: input_file and output_file.
+– Read the input CSV file as a numeric matrix (rows = data points, columns = features).
+– Normalize each row vector to unit length: x̂_i = x_i / ||x_i||. 
+  If a row has zero norm, leave it as a zero vector to avoid division by zero.
+– Compute the mean of the normalized rows μ̂ and center the normalized data: Xc = X̂ - μ̂.
+– Compute the covariance-like matrix C = Xc.T @ Xc.
+– Use numpy.linalg.eigh to find eigenvalues and eigenvectors of C.
+– Sort the eigenvalues in descending order and select the top two eigenvectors.
+– Project the centered normalized data onto these two principal components: Y = Xc @ V_top2.
+– Save Y to the output CSV file as comma-separated values with no headers.
+
+Include basic error handling:
+– If the input file is missing or contains invalid data, print a clear error message.
+– Handle zero-norm rows gracefully (replace with zeros).
+– Ensure the output has n rows and exactly 2 columns.
+
+The program should not print anything except error messages.

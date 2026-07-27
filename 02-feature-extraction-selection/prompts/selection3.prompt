@@ -1,0 +1,31 @@
+
+
+The program must:
+
+1. Run from the command line as follows:
+   python3 selection3.py data_file labels_file output_file
+   Example: python3 selection3.py iris_data.csv iris_labels.csv iris_2d.csv
+
+2. Load the input CSV files using NumPy:
+   - `data_file` contains an n × m data matrix (rows = samples, columns = features)
+   - `labels_file` contains n numeric labels
+
+3. Compute linear discriminant weights using least squares:
+   - Formula: a = (X^T X)^(-1) X^T y
+   - Include a bias term internally but discard it for feature weights
+
+4. Perform Recursive Feature Elimination (RFE):
+   - Iteratively remove the feature with the smallest absolute weight
+   - Stop when only 2 features remain
+   - Return the reduced n × 2 matrix
+
+5. Save the reduced matrix to `output_file` as a CSV
+
+Restrictions:
+- Do NOT use sklearn, pandas, or any other high-level libraries
+- Only NumPy and standard Python libraries are allowed
+
+Please:
+- Explain step by step how the code works
+- Identify any potential issues or improvements
+- Suggest optimizations or best practices for this type of feature selection

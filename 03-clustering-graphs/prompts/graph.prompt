@@ -1,0 +1,20 @@
+Write a Python program named graph.py that constructs the full Gaussian similarity graph exactly as described in the spectral clustering notes:
+
+Given data points x_i:
+- Compute all pairwise distances:
+      sigma_ij = || x_i – x_j || 
+- Compute Gaussian weights:
+      w_ij = exp( - sigma_ij² / (2σ²) ) 
+
+Program requirements:
+1. Use ONLY NumPy.
+2. Read command-line arguments:
+      python3 graph.py data.csv sigma output.csv
+3. data.csv is an n×m matrix.
+4. sigma is a float.
+5. Construct the full n×n weight matrix W (no k-NN).
+6. w_ii = 0 on the diagonal.
+7. Write W to output.csv as a CSV matrix.
+8. Do NOT use sklearn, scipy, or external libraries.
+
+Generate the complete Python code.

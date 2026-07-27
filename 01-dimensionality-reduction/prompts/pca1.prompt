@@ -1,0 +1,14 @@
+Write Python 3 code that performs Principal Component Analysis (PCA) without subtracting the mean. 
+The program should read its input from a CSV file and write the 2D projection to another CSV file with no headers.
+
+The program should:
+– Use only the numpy and standard Python libraries (no sklearn, pandas, etc.).
+– Accept two command-line arguments: input_file and output_file.
+– Read the input CSV file as a numeric matrix (rows = data points, columns = features).
+– Compute R = X.T @ X.
+– Use numpy.linalg.eigh to compute eigenvalues and eigenvectors of R.
+– Sort the eigenvalues in descending order.
+– Take the top two eigenvectors and project the data as Y = X @ V_top2.
+– Save Y to the output file as comma-separated values with no headers.
+
+Please include basic error handling for missing files or invalid input, and ensure the output file has n rows and 2 columns.

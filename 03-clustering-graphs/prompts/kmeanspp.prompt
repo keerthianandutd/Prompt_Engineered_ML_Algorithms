@@ -1,0 +1,31 @@
+Write a Python program named kmeanspp.py that implements Lloyd’s k-means algorithm with k-means++ initialization exactly as described in the lecture notes:
+
+k-means++ initialization:
+1. Choose first center uniformly at random among the data points.
+2. For each subsequent center:
+   - Compute d_i = min_j || x_i – u_j ||^2 
+   - Select x_i with probability proportional to d_i
+3. After selecting k centers, run Lloyd’s iterations:
+   - Assign each point to the nearest center
+   - Recompute centers using:
+         u_j = average of assigned points
+
+Program requirements:
+1. Use ONLY NumPy.
+2. Set random seed = 34 for all randomness.
+3. Read command-line arguments:
+     python3 kmeanspp.py data.csv k r output.txt
+4. data.csv is an n×m matrix.
+5. k = number of desired clusters.
+6. r = number of random restarts.
+7. For each restart:
+   - Run full k-means++ initialization.
+   - Run Lloyd’s algorithm until convergence.
+   - Compute the quantization error:
+        E = sum_i ||x_i - u_{c(i)}||^2
+8. Select the clustering with the smallest E.
+9. Print ONLY the final quantization error.
+10. Write the best clustering labels (n integers 0...k-1) to output.txt as comma-separated values.
+11. Do NOT use sklearn or other libraries.
+
+Generate the complete Python code.

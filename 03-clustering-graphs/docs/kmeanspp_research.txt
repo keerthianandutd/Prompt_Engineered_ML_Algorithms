@@ -1,0 +1,31 @@
+Objective:
+    The goal is to check the effect of the number of random initialization on the clustering quality (quantization error) of the kmeans++ algorithm.
+
+Set up:
+    Data: 50% of the iris.csv dataset
+    algorithm: kmeans++ (kmeanspp.py)
+    Number of cluster k = 2
+    random initialization r = [1, 2, 3, 4, 5]
+    Metric recorded: quantization error
+
+Commands: 
+    python kmeanspp.py iris_7_50.txt 2 1 iris_kmeanspp.csv
+    python kmeanspp.py iris_7_50.txt 2 2 iris_kmeanspp.csv
+    python kmeanspp.py iris_7_50.txt 2 3 iris_kmeanspp.csv
+    python kmeanspp.py iris_7_50.txt 2 4 iris_kmeanspp.csv
+    python kmeanspp.py iris_7_50.txt 2 5 iris_kmeanspp.csv
+
+Output:
+-----------------------------------------------------
+random initialization (r)    |  quantization error
+-----------------------------------------------------
+           1                 |        71.5299
+           2                 |        71.5299    
+           3                 |        71.5299
+           4                 |        71.5299
+           5                 |        71.5299
+
+Conclusion:
+    Increasing r does not affect the quantization error on this dataset. This suggests that the k-means++ initialization is already robust and produces a good starting point for clustering.The clusters are well separated in this subset of iris data, so even a single initialization consistently finds the optimal clustering.
+
+Based on the experiments, even r = 1 is sufficient for clustering 50% of the iris data

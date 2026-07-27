@@ -1,0 +1,44 @@
+Objective:
+    The goal is to check the effect of the Gaussian similarity parameter sigma on the clustering quality (NCut value) of the spectral clustering algorithm.
+
+Set up:
+    Data: 50% of the iris.csv dataset
+    algorithm: Spectral Clustering (kmeanspp.py)
+    Number of cluster k = 4
+    random initialization r = [0.2, 0.3, 0.4, 0.5]
+    Metric recorded: NCut value
+
+Commands:
+    python graph.py iris_7_50.txt 0.3 iris_graph.csv      
+    python spectral.py iris_graph.csv 4 iris_clusters.csv 
+    python ncut.py iris_graph.csv iris_clusters.csv       
+    python graph.py iris_7_50.txt 0.5 iris_graph.csv      
+    python spectral.py iris_graph.csv 4 iris_clusters.csv
+    python ncut.py iris_graph.csv iris_clusters.csv      
+    python graph.py iris_7_50.txt 0.2 iris_graph.csv     
+    python spectral.py iris_graph.csv 4 iris_clusters.csv
+    python ncut.py iris_graph.csv iris_clusters.csv      
+    python graph.py iris_7_50.txt 0.4 iris_graph.csv      
+    python spectral.py iris_graph.csv 4 iris_clusters.csv
+    python ncut.py iris_graph.csv iris_clusters.csv      
+
+Output:
+-------------------------------------------
+   Gaussian similarity   |     NCut      
+    parameter (sigma)    |     value             
+-------------------------------------------
+           0.2           |    0.04755      
+           0.3           |    0.24432         
+           0.4           |    0.48899     
+           0.5           |    0.72479     
+
+Observation:
+    Small sigma: graph is sparse, clusters are well-separated and has lowest NCut value.
+    Moderate sigma: balanced weights and clusters reasonable.
+    Higher sigma: graph is too dense and NCut value increases.
+    Large sigma: graph is too dense and clustering quality deteriorates.
+
+Conclusion:
+    Increasing sigma increases NCut value, meaning clustering quality decreases when the similarity graph becomes too dense.
+
+Based on the experiments, sigma = 0.2 is recommended for clustering 50% of the Iris dataset, as it produces the lowest NCut and gives the best separation between clusters.

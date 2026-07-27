@@ -1,0 +1,18 @@
+Write Python 3 code to implement classical metric Multidimensional Scaling (MDS) using only the numpy and standard Python libraries. 
+The program should take an input CSV file of data points, compute pairwise distances, and produce a 2D embedding.
+
+The program should:
+– Accept three command-line arguments: input_file, output_file, and alpha.
+– Read the input CSV file as a numeric matrix (rows = data points, columns = features).
+– Compute the Euclidean distance matrix D between all points.
+– Raise the distances to the power alpha: D = D ** alpha.
+– Compute the squared distances D2 = D ** 2.
+– Compute the centered Gram matrix G using the double-centering formula:
+      G = -0.5 * (D2 - row_mean(D2) - col_mean(D2) + grand_mean(D2))
+– Use numpy.linalg.eigh to get eigenvalues and eigenvectors of G.
+– Sort eigenvalues in descending order.
+– Keep the top two positive eigenvalues and eigenvectors.
+– Compute the 2D coordinates as Y = V[:, :2] * sqrt(eigvals[:2]).
+– Save Y to the output CSV file as comma-separated values with no headers.
+
+The program should handle small or negative eigenvalues by setting them to zero, and handle file errors gracefully.

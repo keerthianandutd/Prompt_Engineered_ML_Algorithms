@@ -1,0 +1,17 @@
+Write a Python3 program named scatter3.py using ONLY numpy and the Python standard library.
+
+Arguments:
+    python3 scatter3.py datafile labelsfile outputfile
+
+Steps:
+1. Load X and label vector y.
+2. Group rows of X by their label.
+3. For each class:
+       compute class mean
+       compute class scatter matrix S for that class:
+           S = sum (X[i] - class_mean).T * (X[i] - class_mean)
+4. Compute within-class scatter matrix W = sum over all class S matrices.
+5. Eigen-decompose W.
+6. Select TWO eigenvectors with SMALLEST eigenvalues.
+7. Form Wproj (m by 2) and compute Z = X dot Wproj.
+8. Save Z as CSV with no header and no printed text.

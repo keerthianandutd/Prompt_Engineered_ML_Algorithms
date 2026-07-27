@@ -1,0 +1,21 @@
+Write a Python3 program named selection1.py using ONLY numpy and the Python standard library.
+
+Arguments:
+    python3 selection1.py datafile labelsfile outputfile
+
+Compute Pearson correlation as follows for each feature j:
+
+1. Compute mean of feature j.
+2. Compute mean of labels.
+3. Compute:
+       sj = sum (x_ij - mean_j)^2
+       sy = sum (y_i - mean_y)^2
+       cjy = sum (x_ij - mean_j)*(y_i - mean_y)
+       r_j = cjy / sqrt(sj * sy)
+       score_j = abs(r_j)
+
+Steps:
+1. Load X and y.
+2. Compute score_j for every feature.
+3. Select the top TWO features by score.
+4. Extract these two columns and save as n by 2 CSV, no prints.
